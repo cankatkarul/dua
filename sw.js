@@ -8,7 +8,7 @@
    - Bulut eşitleme istekleri (workers.dev) hiç önbelleğe alınmaz
    ========================================================= */
 
-const CACHE = "gunluk-dualarim-v1";
+const CACHE = "gunluk-dualarim-v2";
 const FONT_CACHE = "gunluk-dualarim-fonts-v1";
 const META_CACHE = "gunluk-dualarim-meta"; // sayfanın yazdığı hatırlatma bilgileri (bildirim metni için)
 const PAGE = "./index.html";
