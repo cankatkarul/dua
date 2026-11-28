@@ -7,9 +7,10 @@ BOYUT = [(440,956,3),(402,874,3),(430,932,3),(393,852,3),(390,844,3),(428,926,3)
 IKON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
   '<defs><linearGradient id="z" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E8A68"/><stop offset=".5" stop-color="#0F5B47"/><stop offset="1" stop-color="#08332A"/></linearGradient></defs>'
   '<rect width="512" height="512" fill="url(#z)"/>'
+  '<g transform="translate(0 10)">'  # dikey orta
   '<path d="M140 400V238Q140 140 256 92Q372 140 372 238V400Z" fill="#F2D9A0" fill-opacity=".38"/>'
   '<path d="M180 400V250Q180 176 256 142Q332 176 332 250V400Z" fill="#F2D9A0"/>'
-  '<circle cx="256" cy="262" r="40" fill="#0F5B47"/><circle cx="274" cy="250" r="34" fill="#F2D9A0"/></svg>')
+  '<circle cx="256" cy="262" r="40" fill="#0F5B47"/><circle cx="274" cy="250" r="34" fill="#F2D9A0"/></g></svg>')
 
 def acilis(w, gece):
     r = w / 390
