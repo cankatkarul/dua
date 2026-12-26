@@ -15,7 +15,8 @@ const PAGE = "./index.html";
 const ASSETS = [
   PAGE,
   "./manifest.json",
-  "./assets/acilis.css?v=3",
+  "./assets/acilis.css?v=4",
+  "./assets/acilis.js",
   "./assets/allah-lafza.png",
   "./assets/ayasofya.webp",
   "./assets/ayasofya-avlu.webp",

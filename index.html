@@ -7,10 +7,18 @@
 /* AÇILIŞ EKRANI: iOS önce durağan resmi (assets/splash) gösterir, sayfa çizilince aynı görüntü #acilis olarak sürer,
    vaktin gökyüzüne döner; güneş ya da ay yükselir. Yalnızca ana ekrandan açılışta; denemek için ?splash ya da ?splash=gece (sabah, ogle, aksam).
    Süre: startSplash içinde (yaklaşık 3 sn). */
-var ACILIS = false;
+var ACILIS = false, acilisTur = 0, acilisBas = 0;
+// Resimler çözülene kadar (en çok yarım saniye) sayfanın çizimini bekletir. Her turda yeni bir blob betiği gerekir:
+// Safari aynı dosyayı bellekten anında çalıştırıp hiç beklemiyor
+function acilisBekle() {
+  acilisBas = acilisBas || Date.now();
+  if (!window.ACILIS_RESIM || ACILIS_RESIM.every(function (i) { return i.complete; }) || Date.now() - acilisBas > 500 || acilisTur++ > 500) return;
+  document.write('<script src="' + URL.createObjectURL(new Blob(["acilisBekle()"], { type: "text/javascript" })) + '"><\/script>');
+}
 try {
   ACILIS = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches || location.search.indexOf("splash") > -1;
-  if (ACILIS) document.write('<link rel="stylesheet" href="assets/acilis.css?v=3">'); // stil gelmeden sayfa çizilmez, arada boş kare olmaz
+  // Stil ve resimler gelmeden sayfa çizilmez; o arada iPhone kendi durağan resmini göstermeye devam eder
+  if (ACILIS) document.write('<link rel="stylesheet" href="assets/acilis.css?v=4"><script src="assets/acilis.js"><\/script><script>acilisBekle()<\/script>');
 } catch (e) {}
 </script>
 <meta name="theme-color" content="#0A2A22">
@@ -1309,7 +1317,15 @@ try {
 } catch (e) {}
 if (ACILIS) {
   // İlk kare iPhone'un durağan resmiyle aynı: telefon koyu görünümdeyse gece, değilse gündüz
-  document.write('<div id="acilis" class="' + (window.matchMedia("(prefers-color-scheme: dark)").matches ? "gece" : "ogle") + '" role="img" aria-label="Günlük Dualarım"><div class="ac-sky"><div class="g-sabah"></div><div class="g-ogle"></div><div class="g-aksam"></div><div class="g-gece"></div></div><div class="ac-yildiz"><i></i><i></i></div><div class="ac-x"><div class="ac-y"><div class="ac-gunes"></div><div class="ac-ay"></div></div></div><div class="ac-bulut"></div><div class="ac-kat ac-resim"></div><div class="ac-kat ac-ton"></div><div class="ac-kat ac-isik"></div><div class="ac-kat ac-mahya"></div><div class="ac-yer"></div><div class="ac-yazi"><div class="ac-b" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="ac-n">Günlük Dualarım</div><div class="ac-k">Cankat Karul</div></div></div>');
+  document.write('<div id="acilis" class="' + (window.matchMedia("(prefers-color-scheme: dark)").matches ? "gece" : "ogle") + '" role="img" aria-label="Günlük Dualarım"><div class="ac-sky"><div class="g-sabah"></div><div class="g-ogle"></div><div class="g-aksam"></div><div class="g-gece"></div></div><div class="ac-yildiz"><i></i><i></i></div><div class="ac-x"><div class="ac-y"><div class="ac-gunes"></div><div class="ac-ay"></div></div></div><div class="ac-bulut"></div><div class="ac-kat ac-ton"></div><div class="ac-kat ac-isik"></div><div class="ac-kat ac-mahya"></div><div class="ac-yer"></div><div class="ac-yazi"><div class="ac-b" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="ac-n">Günlük Dualarım</div><div class="ac-k">Cankat Karul</div></div></div>');
+  (function (el) {
+    // Yükseklik ekrandan alınır: iOS ilk anda pencereyi durum çubuğu kadar kısa bildirebiliyor
+    var h = window.innerHeight, s = screen.height;
+    el.style.setProperty("--v", (h > window.innerWidth && s > h && s - h < 110 ? s : h) / 100 + "px");
+    if (!window.ACILIS_RESIM) return;
+    el.style.setProperty("--cami", 'url("' + ACILIS_RESIM[0].src + '")');
+    ACILIS_RESIM.forEach(function (i) { el.insertBefore(i, el.querySelector(".ac-ton")); });
+  })(document.getElementById("acilis"));
 }
 </script>
 
@@ -1672,7 +1688,7 @@ if (ACILIS) {
 
     <button class="ghost-btn" id="diagBtn">Ekran ölçüsünü göster</button>
     <pre class="diag-out" id="diagOut" hidden></pre>
-    <p class="app-version" id="appVersion">v2.3</p>
+    <p class="app-version" id="appVersion">v2.4</p>
     <div class="sheet-footer"><button class="ghost-btn full" id="settingsClose">Tamam</button></div>
   </section>
 
