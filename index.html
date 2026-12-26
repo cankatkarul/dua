@@ -4,15 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-/* AÇILIŞ EKRANI SÜRESİ: iOS'un açılış resmi, sayfa ilk kez çizilene kadar ekranda kalır. Ana ekrandan (standalone)
-   açılışta çizimi kısa süre geciktiririz; böylece aynı resim daha uzun görünür ve ikinci bir ekran olmaz.
-   Ayarlamak için SPLASH_MS (milisaniye). Tarayıcıda denemek için adrese ?splash ekle. */
+/* AÇILIŞ EKRANI: iOS önce durağan resmi (assets/splash) gösterir, sayfa çizilince aynı görüntü #acilis olarak sürer,
+   vaktin gökyüzüne döner; güneş ya da ay yükselir. Yalnızca ana ekrandan açılışta; denemek için ?splash ya da ?splash=gece (sabah, ogle, aksam).
+   Süre: startSplash içinde (yaklaşık 3 sn). */
+var ACILIS = false;
 try {
-  var SPLASH_MS = 1600;
-  if (window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches || location.search.indexOf("splash") > -1) {
-    var t0 = Date.now();
-    while (Date.now() - t0 < SPLASH_MS) { /* bekle */ }
-  }
+  ACILIS = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches || location.search.indexOf("splash") > -1;
+  if (ACILIS) document.write('<link rel="stylesheet" href="assets/acilis.css?v=3">'); // stil gelmeden sayfa çizilmez, arada boş kare olmaz
 } catch (e) {}
 </script>
 <meta name="theme-color" content="#0A2A22">
@@ -27,28 +25,28 @@ try {
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1320x2868.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1320x2868.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1206x2622.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1206x2622.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1290x2796.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1290x2796.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1179x2556.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1179x2556.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1170x2532.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1170x2532.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1284x2778.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1284x2778.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1125x2436.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1125x2436.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1242x2688.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1242x2688.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/828x1792.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-828x1792.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/750x1334.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-750x1334.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1242x2208.jpg">
-<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1242x2208.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1320x2868.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1320x2868.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1206x2622.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1206x2622.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1290x2796.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1290x2796.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1179x2556.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1179x2556.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1170x2532.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1170x2532.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1284x2778.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1284x2778.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1125x2436.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1125x2436.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1242x2688.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1242x2688.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/828x1792.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-828x1792.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/750x1334.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-750x1334.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="assets/splash/1242x2208.jpg?v=2">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="assets/splash/light-1242x2208.jpg?v=2">
 <style>
 /* =========================================================
    SABAH VİRDİ — design tokens
@@ -958,44 +956,26 @@ body.yasin-time .dua-card[data-id="yasin"] .dua-index{
   box-shadow: 0 4px 10px rgba(142,134,232,0.4);
 }
 /* Sûreler: Esmâ-i Hüsnâ / Vâkıa (uzun ikili) ve Yâsîn (geniş) kutucukları */
-.sp-pair{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.sp-pair > .sp-tile:only-child{ grid-column: 1 / -1; }
-.sp-tile{
-  position: relative; overflow: hidden; display: flex; flex-direction: column; text-align: left;
-  min-height: 190px; padding: 12px 13px; border-radius: 20px; color: inherit; cursor: pointer;
-  background:
-    radial-gradient(130% 85% at 100% 0%, rgba(var(--tone-rgb), .26) 0%, transparent 62%),
-    linear-gradient(165deg, var(--surface-strong), var(--surface));
-  border: 1px solid rgba(var(--tone-rgb), .34);
-  box-shadow: var(--shadow-soft);
-  transition: transform .2s ease, border-color .2s ease;
-  touch-action: manipulation;
-}
-.sp-tile:active{ transform: scale(.97); }
-.sp-top{ display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 22px; }
-.sp-top .dua-fav-btn{ margin: -4px -6px -4px 0; }
-.sp-chip{ font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; color: var(--tone); background: rgba(var(--tone-rgb), .16); margin-left: auto; }
-.sp-arabic{
-  font-family: var(--display); font-size: 26px; line-height: 1.55; margin-top: 8px;
-  color: var(--tone); direction: rtl; text-align: left;
-  text-shadow: 0 0 22px rgba(var(--tone-rgb), .38);
-}
-.sp-name{ font-family: var(--display); font-size: 19px; font-weight: 700; line-height: 1.1; margin-top: auto; }
-.sp-meta{ font-size: 11.5px; line-height: 1.35; color: var(--text-secondary); margin-top: 2px; }
-.sp-bar{ position: relative; height: 3px; border-radius: 3px; background: var(--divider); margin-top: 8px; }
-.sp-bar i{ position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--tone); }
-.sp-btns{ display: flex; gap: 6px; margin-top: 10px; }
-.sp-btn{ font-size: 11px; font-weight: 800; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-strong); color: var(--text-primary); }
-.sp-btn.primary{ background: var(--tone); border-color: transparent; color: #06241F; }
-.theme-light .sp-btn.primary{ color: #fff; }
-.sp-done{ display: none; margin-left: 6px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #0F2A22; font-size: 11px; font-weight: 700; align-items: center; justify-content: center; vertical-align: middle; }
-.sp-tile.is-done .sp-done{ display: inline-flex; }
-.sp-tile.is-done{ border-color: rgba(74,222,128,0.4); }
-.sp-wide{ flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; min-height: 0; padding: 12px 14px; }
-.sp-wide .sp-info{ display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.sp-wide .sp-name{ margin-top: 2px; font-size: 18px; }
-.sp-wide .sp-arabic{ font-size: 34px; line-height: 1.25; margin-top: 0; flex: 0 0 auto; }
-body.yasin-time .sp-tile.tone-y{ border-color: rgba(242,184,75,0.65); box-shadow: 0 0 0 3px rgba(242,184,75,0.16), var(--shadow-soft); }
+/* Kitaplık › Sûreler: mushaf dizini */
+.ka-h{ font-size: 13px; font-weight: 700; color: var(--accent); margin: 12px 2px 0; }
+.ka-row{ display: flex; align-items: center; gap: 2px; border-bottom: 1px solid var(--divider); }
+.ka{ display: flex; flex: 1; min-width: 0; align-items: center; gap: 13px; min-height: 66px; padding: 6px 0; text-align: left; color: var(--text-primary); }
+.ka:active{ opacity: .65; }
+.ka-no{ position: relative; width: 36px; height: 36px; flex: none; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.ka-no svg{ position: absolute; inset: 0; width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.3; opacity: .7; }
+.ka-no span{ position: relative; font-size: 11.5px; }
+.ka-row.ok .ka-no{ color: var(--bg); }
+.ka-row.ok .ka-no svg{ fill: var(--accent); stroke: var(--accent); opacity: 1; }
+.ka-tx{ flex: 1; min-width: 0; }
+.ka-tx b{ display: block; font-family: var(--display); font-size: 18px; line-height: 1.25; }
+.ka-tx small{ display: block; font-size: 12.5px; line-height: 1.35; color: var(--text-secondary); }
+.ka-ar{ flex: none; font-family: var(--display); font-size: 25px; color: var(--accent); }
+.ka-row .dua-counter-btn{ flex: none; align-self: center; width: 36px; height: 36px; }
+.ka-row .dua-fav-btn{ flex: none; min-width: 34px; min-height: 40px; display: grid; place-items: center; }
+.theme-light .ka-h, .theme-light .ka-no, .theme-light .ka-ar{ color: #836410; }
+.theme-light .ka-row.ok .ka-no{ color: #fff; }
+.theme-light .ka-row.ok .ka-no svg{ fill: #836410; stroke: #836410; }
+body.yasin-time .ka-row[data-id="yasin"]{ border-bottom-color: rgba(242,184,75,0.65); background: linear-gradient(90deg, transparent, rgba(242,184,75,0.16), transparent); }
 
 /* ================= NAMAZ VAKİTLERİ KARTI ================= */
 .prayer-card{
@@ -1324,6 +1304,10 @@ try {
   var dark = t === "dark" || (t === "vakit" && (h < 8 || h >= 18)) || (t === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
   document.body.className = dark ? "theme-dark" : "theme-light";
 } catch (e) {}
+if (ACILIS) {
+  // İlk kare iPhone'un durağan resmiyle aynı: telefon koyu görünümdeyse gece, değilse gündüz
+  document.write('<div id="acilis" class="' + (window.matchMedia("(prefers-color-scheme: dark)").matches ? "gece" : "ogle") + '" role="img" aria-label="Günlük Dualarım"><div class="ac-sky"><div class="g-sabah"></div><div class="g-ogle"></div><div class="g-aksam"></div><div class="g-gece"></div></div><div class="ac-yildiz"><i></i><i></i></div><div class="ac-x"><div class="ac-y"><div class="ac-gunes"></div><div class="ac-ay"></div></div></div><div class="ac-bulut"></div><div class="ac-kat ac-resim"></div><div class="ac-kat ac-ton"></div><div class="ac-kat ac-isik"></div><div class="ac-kat ac-mahya"></div><div class="ac-yer"></div><div class="ac-yazi"><div class="ac-b" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="ac-n">Günlük Dualarım</div><div class="ac-k">Cankat Karul</div></div></div>');
+}
 </script>
 
   <!-- ================= HOME SCREEN ================= -->
@@ -1685,7 +1669,7 @@ try {
 
     <button class="ghost-btn" id="diagBtn">Ekran ölçüsünü göster</button>
     <pre class="diag-out" id="diagOut" hidden></pre>
-    <p class="app-version" id="appVersion">v2.1</p>
+    <p class="app-version" id="appVersion">v2.2</p>
     <div class="sheet-footer"><button class="ghost-btn full" id="settingsClose">Tamam</button></div>
   </section>
 
@@ -3102,7 +3086,7 @@ function shortestAngleDelta(from, to) {
       toggleFavorite(favBtn.dataset.favId);
       return;
     }
-    const card = e.target.closest(".dua-card, .sp-tile");
+    const card = e.target.closest(".dua-card, .ka");
     if (card && card._duaId) {
       openReader(card._duaId, card._duaList);
     }
@@ -3261,48 +3245,41 @@ function shortestAngleDelta(from, to) {
     return row;
   }
 
-  // Esmâ-i Hüsnâ ve Vâkıa uzun ikili, Yâsîn geniş kutucuk olarak listedeki kendi sırasında görünür
-  const SP_KIND = { esmaulhusna: "tall", vakia: "tall", yasin: "wide" };
-  const SP_TONE = { esmaulhusna: "tone-e", vakia: "tone-v", yasin: "tone-y" };
-  const SP_LABEL = { esmaulhusna: "Esmâ-i Hüsnâ", vakia: "Vâkıa", yasin: "Yâsîn" };
-  const SP_NAME = { esmaulhusna: "Esmâ-i Hüsnâ", vakia: "Vâkıa Sûresi", yasin: "Yâsîn-i Şerîf" };
-  const SP_ARABIC = { esmaulhusna: "الْأَسْمَاءُ الْحُسْنَى", vakia: "الْوَاقِعَة", yasin: "يٰسٓ" };
+  // Kitaplık › Sûreler mushaf dizini: [sıralama anahtarı, gösterilen numara, Arapça ad]
+  const MUSHAF = {
+    fatiha: [1, 1, "الْفَاتِحَة"], "bakara-elif-lam-mim": [2.001, 2, "الْبَقَرَة"], "ayetel-kursi": [2.255, 2, "آيَةُ الْكُرْسِي"], amenerrasulu: [2.285, 2, "آمَنَ الرَّسُول"],
+    yasin: [36, 36, "يٰسٓ"], vakia: [56, 56, "الْوَاقِعَة"], duha: [93, 93, "الضُّحَى"], insirah: [94, 94, "الشَّرْح"], tin: [95, 95, "التِّين"], alak: [96, 96, "الْعَلَق"],
+    kadr: [97, 97, "الْقَدْر"], tekasur: [102, 102, "التَّكَاثُر"], asr: [103, 103, "الْعَصْر"], humeze: [104, 104, "الْهُمَزَة"], fil: [105, 105, "الْفِيل"],
+    kureys: [106, 106, "قُرَيْش"], maun: [107, 107, "الْمَاعُون"], kevser: [108, 108, "الْكَوْثَر"], kafirun: [109, 109, "الْكَافِرُون"], nasr: [110, 110, "النَّصْر"],
+    tebbet: [111, 111, "الْمَسَد"], ihlas: [112, 112, "الْإِخْلَاص"], felak: [113, 113, "الْفَلَق"], nas: [114, 114, "النَّاس"],
+    esmaulhusna: [999, 99, "الْأَسْمَاءُ الْحُسْنَى"]
+  };
+  const MUSHAF_STAR = `<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="7" width="22" height="22" rx="3"/><rect x="7" y="7" width="22" height="22" rx="3" transform="rotate(45 18 18)"/></svg>`;
 
-  function buildSpecialTile(dua) {
-    const isEsma = dua.id === "esmaulhusna";
-    const wide = SP_KIND[dua.id] === "wide";
-    const cyc = dua.cycle ? getCycle(dua.id) : null;
-    const el = document.createElement("div");
-    el.className = `sp-tile ${wide ? "sp-wide " : ""}${SP_TONE[dua.id]}${state.done[dua.id] ? " is-done" : ""}`;
-    el.setAttribute("role", "button");
-    el.tabIndex = 0;
-    el.dataset.id = dua.id;
-    el._duaId = dua.id;
-    el._duaList = DUAS;
-    const star = isEsma ? "" : favStarHtml(dua.id);
-    const chip = cyc ? `<span class="sp-chip">Gün ${cyc.day}/${dua.cycle.length}</span>` : "";
-    const name = `${SP_NAME[dua.id]}<span class="sp-done">✓</span>`;
-    if (wide) {
-      el.innerHTML = `
-        <div class="sp-info">
-          <div class="sp-top"><span class="tone-label">${SP_LABEL[dua.id]}</span>${star}</div>
-          <div class="sp-name">${name}</div>
-          <div class="sp-meta">${dua.meta}</div>
-        </div>
-        <div class="sp-arabic">${SP_ARABIC[dua.id]}</div>`;
-    } else {
-      el.innerHTML = `
-        <div class="sp-top"><span class="tone-label">${SP_LABEL[dua.id]}</span>${chip}${star}</div>
-        <div class="sp-arabic">${SP_ARABIC[dua.id]}</div>
-        <div class="sp-name">${name}</div>
-        <div class="sp-meta">${dua.meta}</div>
-        ${cyc ? `<div class="sp-bar"><i style="width:${Math.min(100, cyc.day / dua.cycle.length * 100)}%"></i></div>` : ""}
-        ${isEsma ? `<div class="sp-btns"><span class="sp-btn primary">Oku</span><span class="sp-btn" data-counter-id="${dua.id}">Say</span></div>` : ""}`;
+  function buildMushafRow(dua) {
+    const [, no, arabic] = MUSHAF[dua.id] || [998, "•", ""];
+    const row = document.createElement("div");
+    row.className = "ka-row" + (state.done[dua.id] ? " ok" : "");
+    row.dataset.id = dua.id;
+    const btn = document.createElement("button");
+    btn.className = "ka";
+    btn.innerHTML = `<span class="ka-no">${MUSHAF_STAR}<span>${no}</span></span>
+      <span class="ka-tx"><b>${dua.name.replace(/\s*\(.*\)/, "").replace(" Sûresi", "")}</b><small>${dua.meta} ${renderCycleBadgeHtml(dua)}</small></span>
+      <span class="ka-ar" lang="ar">${arabic}</span>`;
+    if (state.done[dua.id]) btn.setAttribute("aria-label", dua.name + ", okundu");
+    btn._duaId = dua.id;
+    btn._duaList = DUAS;
+    row.appendChild(btn);
+    if (hasCounterFeature(dua)) {
+      const c = document.createElement("button");
+      c.className = "dua-counter-btn";
+      c.dataset.counterId = dua.id;
+      c.setAttribute("aria-label", "Sayacı aç");
+      c.innerHTML = COUNTER_ICON_SVG;
+      row.appendChild(c);
     }
-    el.addEventListener("keydown", (e) => {
-      if (e.target === el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); el.click(); }
-    });
-    return el;
+    if (dua.group !== "esma") row.insertAdjacentHTML("beforeend", favStarHtml(dua.id));
+    return row;
   }
 
   // Arama sırasında â/î/ş/ğ/ü/ö/ı gibi aksanlı harfleri sadeleştirir,
@@ -3328,33 +3305,28 @@ function shortestAngleDelta(from, to) {
     const q = normalizeSearchText(searchQuery.trim());
 
     if (activeTab === "sure") {
-      // Özel kutucuklar (Esmâ, Vâkıa, Yâsîn) kendi sırasında; numaralar yalnızca sıradan satırları sayar
-      const appendRows = (list) => {
-        let n = 0, pair = null;
-        list.forEach(dua => {
-          const kind = SP_KIND[dua.id];
-          if (kind === "tall") {
-            if (!pair) { pair = document.createElement("div"); pair.className = "sp-pair"; els.duaList.appendChild(pair); }
-            pair.appendChild(buildSpecialTile(dua));
-            return;
-          }
-          pair = null;
-          els.duaList.appendChild(kind === "wide" ? buildSpecialTile(dua) : buildDuaCardRow(dua, ++n));
-        });
+      const no = d => (MUSHAF[d.id] || [998])[0];
+      const sureler = getSureList().sort((a, b) => no(a) - no(b));
+      const rows = (title, list) => {
+        if (!list.length) return;
+        if (title) {
+          const h = document.createElement("h3");
+          h.className = "ka-h";
+          h.textContent = title;
+          els.duaList.appendChild(h);
+        }
+        list.forEach(d => els.duaList.appendChild(buildMushafRow(d)));
       };
-      const sureler = getSureList();
       if (q) {
         const filtered = sureler.filter(d => matchesQuery(d, q));
         if (!filtered.length) { els.duaList.appendChild(buildEmptyStateEl()); return; }
-        appendRows(filtered);
+        rows("", filtered);
         return;
       }
-      const favs = sureler.filter(d => d.group !== "esma" && isFavorite(d.id));
-      if (favs.length) {
-        els.duaList.appendChild(buildSectionLabelEl("Favorilerim", favs.length));
-        favs.forEach((dua, i) => els.duaList.appendChild(buildDuaCardRow(dua, i + 1)));
-      }
-      appendRows(sureler);
+      rows("Favorilerim", sureler.filter(d => d.group !== "esma" && isFavorite(d.id)));
+      rows("Esmâ-i Hüsnâ", sureler.filter(d => d.group === "esma"));
+      rows("Kur’an sırasıyla", sureler.filter(d => d.group !== "esma" && no(d) < 105));
+      rows("Namazda okunan kısa sûreler", sureler.filter(d => d.group !== "esma" && no(d) >= 105));
 
     } else if (activeTab === "dualar") {
       const namazDualari = DUAS.filter(d => d.group === "namaz");
@@ -4779,13 +4751,20 @@ function shortestAngleDelta(from, to) {
     const FALLBACK = { lat: 39.93, lon: 32.86 }; // konum yokken yalnızca göğün rengi için; saat gösterilmez
     let W = 0, H = 0, hy = 0, top = 0;           // hy: ufuk çizgisi
     let pt = null, nextImsak = 0, hasPos = false, A = 5, Z = 21, K = [], moonDay = 1;
+    let ozelGun = false; // Ramazan ya da kandil günü
     let t = 0, preview = false, anim = 0, shownKey = "", current = null;
 
     const nowH = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600; };
     const mix = (a, b, q) => a.map((v, i) => Math.round(v + (b[i] - v) * q));
-    const X = h => 18 + (clampN(h, A, Z) - A) / (Z - A) * (W - 36);
+    // Ayasofya'lı günlerde yay geniş ve yüksektir: güneş minarelerin dışından doğar, üstlerinden geçer
+    const lerp = (v, a0, a1, b0, b1) => b0 + (v - a0) / (a1 - a0) * (b1 - b0);
+    const X = h => {
+      h = clampN(h, A, Z);
+      if (!ozelGun) return lerp(h, A, Z, 18, W - 18);
+      return h < pt.gunes ? lerp(h, A, pt.gunes, 8, 32) : h > pt.aksam ? lerp(h, pt.aksam, Z, W - 32, W - 8) : lerp(h, pt.gunes, pt.aksam, 32, W - 32);
+    };
     const E = h => Math.sin(Math.PI * clampN((clampN(h, A, Z) - pt.gunes) / (pt.aksam - pt.gunes), -.5, 1.5));
-    const Y = h => { const e = E(h); return hy - e * (e > 0 ? 168 : 40); };
+    const Y = h => { const e = E(h); return hy - (e > 0 ? (ozelGun ? Math.pow(e, .42) * 197 : e * 168) : e * 40); };
 
     // Kandil gecesi: kandil akşamından ertesi imsaka kadar
     let kandil = null, mahyaAd = "", mahyaT = 0, mahyaPts = [], mahyaW = 0;
@@ -4811,11 +4790,13 @@ function shortestAngleDelta(from, to) {
       }
       mahyaPts = pts; mahyaW = x - 1;
     }
-    function mahya(m, a) {
+    function mahyaStart() {
       if (!mahyaT) { mahyaT = performance.now(); const f = () => { if (performance.now() - mahyaT < 2600) { requestAnimationFrame(f); if (!anim) draw(); } }; requestAnimationFrame(f); }
-      const el = calmMedia.matches ? 9e9 : performance.now() - mahyaT, k = Math.min(2.42, 164 / mahyaW), y0 = hy - 126, sag = x => 9 * (1 - Math.pow(x / 88, 2));
+    }
+    function mahya(m, a, half, y0) {
+      const el = calmMedia.matches ? 9e9 : performance.now() - mahyaT, k = Math.min(2.42, (half * 2 - 12) / mahyaW), sag = x => (half > 88 ? 5 : 9) * (1 - Math.pow(x / half, 2));
       g.save(); g.strokeStyle = "rgba(255,226,160,.5)"; g.lineWidth = .8; g.beginPath();
-      for (let x = -86; x <= 86; x += 4) g.lineTo(m + x, y0 + sag(x) - 4);
+      for (let x = -half; x <= half; x += half / 22) g.lineTo(m + x, y0 + sag(x) - 4);
       g.stroke();
       for (const [px, py, li] of mahyaPts) {
         const o = clampN((el - 500 - li * 120) / 300, 0, 1); if (!o) continue;
@@ -4825,6 +4806,24 @@ function shortestAngleDelta(from, to) {
       }
       g.restore();
     }
+    // Ramazan ve kandilde siluetin yerini Ayasofya alır; resimler yalnızca o günlerde yüklenir
+    let aya = null;
+    function loadAya() {
+      if (aya) return;
+      aya = { ok: 0 };
+      const done = () => {
+        if (++aya.ok < 3) return;
+        const koyu = im => { // gece hâli bir kez hazırlanır
+          const k = document.createElement("canvas"), kg = k.getContext("2d");
+          k.width = im.naturalWidth; k.height = im.naturalHeight; kg.drawImage(im, 0, 0);
+          kg.globalCompositeOperation = "source-atop"; kg.fillStyle = "rgba(10,20,58,.6)"; kg.fillRect(0, 0, k.width, k.height);
+          return k;
+        };
+        aya.avluGece = koyu(aya.avlu); aya.gece = koyu(aya.img); draw();
+      };
+      [["img", "assets/ayasofya.webp"], ["avlu", "assets/ayasofya-avlu.webp"], ["isik", "assets/ayasofya-isik.webp"]].forEach(([k, u]) => { const im = aya[k] = new Image(); im.onload = done; im.src = u; });
+    }
+    const riseQ = () => calmMedia.matches ? 1 : 1 - Math.pow(1 - clampN((performance.now() - mahyaT) / 1900, 0, 1), 3);
     function refresh() {
       const now = new Date(), saved = getSavedPos(), pos = saved || FALLBACK;
       hasPos = !!saved;
@@ -4841,6 +4840,8 @@ function shortestAngleDelta(from, to) {
       const eve = now.getHours() + now.getMinutes() / 60 < pt.imsak ? addDays(now, -1) : now;
       mahyaAd = kandil ? kandil.ad : hijriOf(addDays(eve, 1)).monthNum === 9 ? "Hoş Geldin" : "";
       if (mahyaAd) mahyaText(mahyaAd);
+      ozelGun = !!kandil || hijriOf(now).monthNum === 9;
+      if (ozelGun || mahyaAd) loadAya();
       K = [
         [pt.imsak - .8, [5, 14, 28], [13, 38, 52]], [pt.imsak + .1, [11, 29, 51], [70, 84, 100]],
         [pt.gunes + .1, [24, 62, 80], [224, 158, 92]], [pt.gunes + (pt.ogle - pt.gunes) * .45, [24, 84, 94], [148, 190, 170]],
@@ -4880,7 +4881,8 @@ function shortestAngleDelta(from, to) {
       const light = body.classList.contains("theme-light");
       const [a, b] = colors(t), e = E(t), x = X(t), y = Y(t), R = pt.gunes, S = pt.aksam, night = clampN(-e * 2.4, 0, 1);
       const lit = !!mahyaAd && night > .3 && (t >= pt.aksam || t < pt.imsak);
-      if (!lit) mahyaT = 0;
+      if (lit) mahyaStart(); else mahyaT = 0;
+      const cami = aya && aya.gece ? (ozelGun ? 1 : lit ? night : 0) : 0, cs = Math.min(W * .585, 228), rise = lit && cami ? riseQ() : 1;
       g.clearRect(0, 0, W, H);
       let q = g.createLinearGradient(0, 0, 0, hy);
       q.addColorStop(0, `rgb(${a})`); q.addColorStop(1, `rgb(${b})`);
@@ -4890,7 +4892,9 @@ function shortestAngleDelta(from, to) {
         for (let i = 0; i < 54; i++) { g.globalAlpha = night * .85; g.beginPath(); g.arc((i * 83.7) % W, (i * 47.3) % (hy - 60), .5 + (i % 4) * .28, 0, 7); g.fill(); }
         g.globalAlpha = 1;
         const span = nextImsak - pt.aksam, u = clampN((t > pt.aksam ? t - pt.aksam : t + 24 - pt.aksam) / span, 0, 1);
-        moon(W * (.22 + .56 * u) - (lit ? 34 : 0), top + 158 - 40 * Math.sin(Math.PI * u), 15, night);
+        // Ayasofya varken ay kubbenin arkasından yükselir, tarihin sağında ve mahyanın üstünde durur
+        if (lit && cami) moon(W * (.56 + .22 * u), top + 92 - 14 * Math.sin(Math.PI * u) + 130 * (1 - rise), 15, night);
+        else moon(W * (.22 + .56 * u) - (lit ? 34 : 0), top + 158 - 40 * Math.sin(Math.PI * u), 15, night);
       }
       if (e > -.25) {
         q = g.createRadialGradient(x, y, 4, x, y, 150);
@@ -4899,12 +4903,13 @@ function shortestAngleDelta(from, to) {
       }
       g.lineWidth = 1.5; g.strokeStyle = "rgba(255,255,255,.42)"; g.beginPath();
       if (!lit) { for (let k = R; k <= S + .01; k += .05) g.lineTo(X(k), Y(k)); g.stroke(); }
-      if (e > 0) { g.fillStyle = "#FFF1C9"; g.beginPath(); g.arc(x, y, 17, 0, 7); g.fill(); }
+      if (e > 0) { g.fillStyle = "#FFF1C9"; g.beginPath(); g.arc(x, y, ozelGun ? 14 : 17, 0, 7); g.fill(); }
       const ground = mix(mix(a, b, .25), [8, 30, 25], .74), m = W / 2;
       g.fillStyle = `rgb(${ground})`;
+      if (cami < 1) {
       dome(m, hy - 22, 46, 50); dome(m - 54, hy - 8, 22, 24); dome(m + 54, hy - 8, 22, 24);
       g.fillRect(m - 76, hy - 23, 152, 25); minaret(m - 88, lit ? 128 : 96); minaret(m + 88, lit ? 128 : 96);
-      if (lit) mahya(m, night);
+      }
       // Zemin: koyu temada sayfaya erir, açık temada yumuşak bir tepe çizgisiyle biter
       if (light) {
         g.beginPath(); g.moveTo(0, hy); g.lineTo(W, hy); g.lineTo(W, H - 24); g.quadraticCurveTo(m, H + 4, 0, H - 24); g.fill();
@@ -4913,6 +4918,25 @@ function shortestAngleDelta(from, to) {
         q.addColorStop(0, `rgb(${ground})`); q.addColorStop(1, `rgba(${ground},0)`);
         g.fillStyle = q; g.fillRect(0, hy, W, H - hy);
       }
+      if (cami) {
+        // Avlu ekran boyunca sürer: resim birimi 1/1600; avlu resmi soldan 1300, üstten 1080 birimde başlar
+        const cx = m - cs / 2, cy = hy + cs * .084 - cs, un = cs / 1600, dusk = clampN(1 - e * 2.2, 0, 1), dark = Math.max(night, dusk * .35);
+        const av = [cx - 1300 * un, cy + 1080 * un, aya.avlu.naturalWidth * 2 * un, aya.avlu.naturalHeight * 2 * un];
+        g.save();
+        if (light) { g.beginPath(); g.moveTo(0, 0); g.lineTo(W, 0); g.lineTo(W, H - 24); g.quadraticCurveTo(m, H + 4, 0, H - 24); g.clip(); }
+        g.globalAlpha = cami; g.drawImage(aya.avlu, ...av); g.drawImage(aya.img, cx, cy, cs, cs);
+        g.globalAlpha = cami * dark; g.drawImage(aya.avluGece, ...av); g.drawImage(aya.gece, cx, cy, cs, cs);
+        g.globalAlpha = cami * dusk * (lit ? .35 + .65 * rise : 1); g.drawImage(aya.isik, cx, cy, cs, cs);
+        g.globalAlpha = 1;
+        if (!light) { // koyu temada toprak sayfaya erir
+          q = g.createLinearGradient(0, hy + 14, 0, H - 2);
+          q.addColorStop(0, "rgba(0,0,0,0)"); q.addColorStop(1, "#000");
+          g.globalCompositeOperation = "destination-out"; g.fillStyle = q; g.fillRect(0, hy + 14, W, H - hy);
+        }
+        g.restore();
+        g.globalAlpha = 1;
+      }
+      if (lit) { if (cami) mahya(m, night, cs * .39, hy - cs * .706); else mahya(m, night, 88, hy - 126); }
       g.strokeStyle = "rgba(255,255,255,.22)"; g.setLineDash([2, 5]);
       [[A, R], [S, Z]].forEach(s => { g.beginPath(); for (let k = s[0]; k <= s[1]; k += .05) g.lineTo(X(k), Y(k)); g.stroke(); });
       g.setLineDash([]);
@@ -5021,7 +5045,7 @@ function shortestAngleDelta(from, to) {
     // Yatay sürükleme günü gezdirir; dikey hareket sayfayı kaydırmaya devam eder
     let dr = null;
     const localX = e => e.clientX - c.getBoundingClientRect().left;
-    const hourAt = x => clampN(A + (x - 18) / (W - 36) * (Z - A), A, Z);
+    const hourAt = x => clampN(!ozelGun ? lerp(x, 18, W - 18, A, Z) : x < 32 ? lerp(x, 8, 32, A, pt.gunes) : x > W - 32 ? lerp(x, W - 32, W - 8, pt.aksam, Z) : lerp(x, 32, W - 32, pt.gunes, pt.aksam), A, Z);
     c.addEventListener("pointerdown", e => { dr = { id: e.pointerId, x: localX(e), y: e.clientY, on: false, off: 0 }; });
     c.addEventListener("pointermove", e => {
       if (!dr || e.pointerId !== dr.id) return;
@@ -6449,6 +6473,27 @@ function shortestAngleDelta(from, to) {
   if (!state.lastStreakDate) state.lastStreakDate = null;
   if (!state.positions) state.positions = {};
   if (!state.history) state.history = {};
+  // Açılış ekranını vaktin ışığına çevirir; bitince ya da dokununca kaldırır, ana ekranın gökyüzü ondan sonra canlanır
+  function startSplash() {
+    const el = document.getElementById("acilis");
+    if (!el) { skyView.intro(); return; }
+    let woke = false;
+    const wake = () => { if (woke) return; woke = true; skyView.intro(); };
+    const close = () => { el.remove(); wake(); };
+    el.addEventListener("click", close);
+    setTimeout(() => { wake(); el.classList.add("bitis"); }, 2900); // açılış solarken arkada gökyüzü hazır olsun
+    setTimeout(close, 3400);
+    const now = new Date(), h = now.getHours() + now.getMinutes() / 60, p = state.pos || state.qiblaPos;
+    let v = { imsak: 5, gunes: 6.5, aksam: 18.5, yatsi: 20 }; // konum yoksa yaklaşık
+    if (p && typeof p.lat === "number") {
+      const c = prayerTimesFor(now, p.lat, p.lon, -now.getTimezoneOffset() / 60);
+      Object.keys(v).forEach(k => { if (isFinite(c[k])) v[k] = c[k]; });
+    }
+    const phase = h < v.imsak || h >= v.yatsi ? "gece" : h < v.gunes + 1 ? "sabah" : h < v.aksam - 1 ? "ogle" : "aksam";
+    const pick = (location.search.match(/splash=(sabah|ogle|aksam|gece)/) || [])[1] || phase;
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.className = pick + " oyna"; }));
+  }
+
   applyTheme(state.theme || "auto");
   applyFontSize(state.fontSize || "medium");
   // Başlangıçta sadece home ekranı görünür, diğerleri gizli
@@ -6460,7 +6505,7 @@ function shortestAngleDelta(from, to) {
   renderCalendarLeaf();
   renderDailyTriptych();
   renderPrayerCard();
-  skyView.intro();
+  startSplash();
   refreshVakitReminders();
   prayerRefreshPos();
   renderHome();
