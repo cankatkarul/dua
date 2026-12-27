@@ -15,8 +15,9 @@ const PAGE = "./index.html";
 const ASSETS = [
   PAGE,
   "./manifest.json",
-  "./assets/acilis.css?v=4",
-  "./assets/acilis.js",
+  "./assets/acilis.js?v=2",
+  "./assets/acilis-genis.webp",
+  "./assets/acilis-genis-gece.webp",
   "./assets/allah-lafza.png",
   "./assets/ayasofya.webp",
   "./assets/ayasofya-avlu.webp",
@@ -44,24 +45,24 @@ self.addEventListener("activate", e => {
   );
 });
 
-function fetchWithTimeout(request, ms, init = {}) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), ms);
-  // Gezinme (navigate) isteği yeniden kurulamaz; adresiyle çekilir
-  const target = request.mode === "navigate" ? request.url : request;
-  return fetch(target, { ...init, signal: ctrl.signal }).finally(() => clearTimeout(timer));
-}
-
-// Sayfa: önce ağ (zaman aşımı olur ya da çevrimdışıysa önbellek)
+// Sayfa: önce ağ (zaman aşımı olur ya da çevrimdışıysa önbellek).
+// Yanıt tamamen inince verilir: yarım gelen sayfa iPhone'da açılış resminin yerine boş ekran gösteriyordu
 async function pageNetworkFirst(request) {
   const cache = await caches.open(CACHE);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), NETWORK_TIMEOUT_MS);
   try {
+    // Gezinme (navigate) isteği yeniden kurulamaz; adresiyle çekilir.
     // cache: "no-cache" → tarayıcı HTTP önbelleğini (GitHub Pages: 10 dk) atlayıp sunucuya sorar; güncelleme hemen görünür
-    const res = await fetchWithTimeout(request, NETWORK_TIMEOUT_MS, { cache: "no-cache" });
-    if (res && res.ok) cache.put(PAGE, res.clone());
-    return res;
+    const res = await fetch(request.url, { cache: "no-cache", signal: ctrl.signal });
+    if (!res.ok) return res;
+    const page = new Response(await res.blob(), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    cache.put(PAGE, page.clone());
+    return page;
   } catch {
     return (await cache.match(PAGE)) || Response.error();
+  } finally {
+    clearTimeout(timer);
   }
 }
 
