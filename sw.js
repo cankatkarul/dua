@@ -45,6 +45,24 @@ self.addEventListener("activate", e => {
   );
 });
 
+const HTML = { "Content-Type": "text/html; charset=utf-8" };
+// Sayfayı parça parça verir: gök, açılış sahnesi, uygulama. Tarayıcı büyük sayfayı işlemeden önce sahneyi çizer;
+// yoksa iPhone durağan resmi solarken arkadaki beyaz görünüyor
+function parcali(html) {
+  const a = html.indexOf("<!--ILK-->"), b = html.indexOf("<!--SAHNE-->");
+  if (a < 0 || b < a || typeof ReadableStream === "undefined") return new Response(html, { headers: HTML });
+  const enc = new TextEncoder(), parts = [[html.slice(0, a), 16], [html.slice(a, b), 60], [html.slice(b), 0]];
+  return new Response(new ReadableStream({
+    async start(c) {
+      for (const [text, wait] of parts) {
+        c.enqueue(enc.encode(text));
+        if (wait) await new Promise(ok => setTimeout(ok, wait));
+      }
+      c.close();
+    }
+  }), { headers: HTML });
+}
+
 // Sayfa: önce ağ (zaman aşımı olur ya da çevrimdışıysa önbellek).
 // Yanıt tamamen inince verilir: yarım gelen sayfa iPhone'da açılış resminin yerine boş ekran gösteriyordu
 async function pageNetworkFirst(request) {
@@ -56,11 +74,12 @@ async function pageNetworkFirst(request) {
     // cache: "no-cache" → tarayıcı HTTP önbelleğini (GitHub Pages: 10 dk) atlayıp sunucuya sorar; güncelleme hemen görünür
     const res = await fetch(request.url, { cache: "no-cache", signal: ctrl.signal });
     if (!res.ok) return res;
-    const page = new Response(await res.blob(), { headers: { "Content-Type": "text/html; charset=utf-8" } });
-    cache.put(PAGE, page.clone());
-    return page;
+    const html = await res.text();
+    cache.put(PAGE, new Response(html, { headers: HTML }));
+    return parcali(html);
   } catch {
-    return (await cache.match(PAGE)) || Response.error();
+    const saved = await cache.match(PAGE);
+    return saved ? parcali(await saved.text()) : Response.error();
   } finally {
     clearTimeout(timer);
   }
