@@ -11,7 +11,7 @@ var ACILIS = false, acilisTur = 0, acilisBas = 0, acilisKare = 0;
 // Sahne ilk karede çizilir; uygulama betiği, cami resmi ekrana gelene kadar (en çok yarım saniye) bekler.
 // Her turda yeni bir blob betiği gerekir: Safari aynı dosyayı bellekten anında çalıştırıp hiç beklemiyor
 function acilisBekle() {
-  if (!acilisBas) { acilisBas = Date.now(); requestAnimationFrame(function k() { if (acilisHazir()) acilisKare++; if (acilisKare < 2) requestAnimationFrame(k); else acilisKalan(); }); setTimeout(acilisKalan, 700); }
+  if (!acilisBas) { acilisBas = Date.now(); requestAnimationFrame(function k() { if (acilisHazir()) acilisKare++; if (acilisKare < 2) requestAnimationFrame(k); }); }
   if (!ACILIS || acilisKare > 1 || Date.now() - acilisBas > 500 || acilisTur++ > 500) return;
   document.write('<script src="' + URL.createObjectURL(new Blob(["acilisBekle()"], { type: "text/javascript" })) + '"><\/script>');
 }
@@ -25,17 +25,19 @@ function acilisResim(sinif, veri) {
   if (gece === ACILIS_KOYU) i.src = i.kaynak;
   ACILIS_RESIM[gece ? "push" : "unshift"](i);
 }
-// İlk karede görünmeyen resimler sonradan yüklenir (koyuda gündüz camisi, açıkta gece camisi); ilk kare hafif kalsın
-function acilisKalan() {
-  var el = document.getElementById("acilis"); if (!el || acilisKalan.oldu) return; acilisKalan.oldu = true;
+// Vakit ilk kareden farklıysa öteki cami resmi de yüklenir (aynıysa hiç yüklenmez, animasyon takılmasın); resimler hazır olunca söz tutulur
+function acilisKalan(vakit) {
+  var el = document.getElementById("acilis"); if (!el || vakit === (ACILIS_KOYU ? "gece" : "ogle")) return Promise.resolve();
   ACILIS_RESIM.forEach(function (i) { if (!i.src) i.src = i.kaynak; });
   el.style.setProperty("--cami", 'url("' + el.querySelector(".ac-resim").src + '")');
+  return Promise.all(ACILIS_RESIM.map(function (i) { return i.decode ? i.decode().catch(function () {}) : 0; }));
 }
 try {
   ACILIS = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches || location.search.indexOf("splash") > -1;
   // Alt yarının renkleri durağan resmin satır ortalamalarıdır: cami gelene kadar parlaklık değişmez
+  // iPhone saatin olduğu şeridi gövdenin zemin renginden boyar: burada saydam renk kullanma, geçişte bembeyaz görünür
   // iPhone durağan resmi kaldırırken arkada beyaz sayfa görünmesin
-  if (ACILIS) document.write('<style id="acilisZemin">html{ background: ' + (window.matchMedia("(prefers-color-scheme: dark)").matches ? "#0E1A3A linear-gradient(#040A18, #0E1A3A 48%, #162449 58%, #25335D 64%, #243058 68%, #2B3558 72%, #383A57 76%, #3B3951 80%, #413F51 84%, #383946 88%, #2D2E3C 91%, #423D4C 94%, #4C4450 97%, #423B4C 100%)" : "#4488AE linear-gradient(#164F7C, #4488AE 45%, #6CA3BC 58%, #95BAC9 64%, #92B3BD 68%, #94A6A8 72%, #ADA395 76%, #AB907C 80%, #AD9076 84%, #8C7B55 88%, #715D3C 91%, #AB8666 94%, #C89870 97%, #AD7E65 100%)") + ' 0 0 / 100% 100vh no-repeat; }body{ background: none !important; }#acilisOn{ position: absolute; inset: 0; height: 100vh; font-size: 1px; line-height: 1; color: ' + (window.matchMedia("(prefers-color-scheme: dark)").matches ? "#040A18" : "#164F7C") + '; }</style>');
+  if (ACILIS) document.write('<style id="acilisZemin">html{ background: ' + (window.matchMedia("(prefers-color-scheme: dark)").matches ? "#0E1A3A linear-gradient(#040A18, #0E1A3A 48%, #162449 58%, #25335D 64%, #243058 68%, #2B3558 72%, #383A57 76%, #3B3951 80%, #413F51 84%, #383946 88%, #2D2E3C 91%, #423D4C 94%, #4C4450 97%, #423B4C 100%)" : "#4488AE linear-gradient(#164F7C, #4488AE 45%, #6CA3BC 58%, #95BAC9 64%, #92B3BD 68%, #94A6A8 72%, #ADA395 76%, #AB907C 80%, #AD9076 84%, #8C7B55 88%, #715D3C 91%, #AB8666 94%, #C89870 97%, #AD7E65 100%)") + ' 0 0 / 100% 100vh no-repeat; }body{ background: ' + (window.matchMedia("(prefers-color-scheme: dark)").matches ? "#040A18" : "#164F7C") + ' !important; }#acilisOn{ position: absolute; inset: 0; height: 100vh; font-size: 1px; line-height: 1; color: ' + (window.matchMedia("(prefers-color-scheme: dark)").matches ? "#040A18" : "#164F7C") + '; }</style>');
 } catch (e) {}
 </script>
 <meta name="theme-color" content="#0A2A22">
@@ -72,7 +74,7 @@ try {
 <style id="acilisStil">
 /* AÇILIŞ EKRANI: ilk karede dışarıdan hiçbir dosya beklenmez; yazılar çizim, resimler assets/acilis.js ile hemen ardından gelir */
 #acilis{ --v: 1vh; --s: max(108vw, calc(var(--v) * 48)); position: absolute; touch-action: none; top: 0; left: 0; right: 0; height: calc(var(--v) * 100); z-index: 99999; overflow: hidden; background: #0B1636; box-shadow: 0 120px 0 var(--zemin); }
-#acilis{ animation: acilisBitis .45s 6s both; } /* betik çalışmazsa bile kapanır */
+#acilis{ animation: acilisBitis .45s 8s both; } /* betik çalışmazsa bile kapanır */
 @keyframes acilisBitis{ to{ opacity: 0; visibility: hidden; } }
 #acilis.bitis{ animation: acilisSolma .45s ease-in both; }
 @keyframes acilisSolma{ from{ opacity: 1; } to{ opacity: 0; } }
@@ -91,7 +93,7 @@ try {
 @keyframes acPirilti{ 0%{ opacity: .6; } 45%{ opacity: 1; } 100%{ opacity: .25; } }
 #acilis.gece .ac-yildiz{ opacity: 1; } #acilis.aksam .ac-yildiz{ opacity: .3; }
 /* güneş ve ay: yatay ve dikey hareket ayrı, birlikte yay çizer */
-#acilis .ac-x{ left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; pointer-events: none; }
+#acilis .ac-x{ left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s; pointer-events: none; }
 #acilis .ac-y{ position: absolute; inset: 0; }
 #acilis .ac-gunes, #acilis .ac-ay{ position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; }
 #acilis .ac-gunes{ background: var(--gunes, #FFF0C4); box-shadow: 0 0 60px 26px var(--hale), 0 0 150px 70px var(--hale); }
@@ -1818,7 +1820,7 @@ select.prog-input{ appearance: none; -webkit-appearance: none; }
 
     <button class="ghost-btn" id="diagBtn">Ekran ölçüsünü göster</button>
     <pre class="diag-out" id="diagOut" hidden></pre>
-    <p class="app-version" id="appVersion">v2.7</p>
+    <p class="app-version" id="appVersion">v2.8</p>
     <div class="sheet-footer"><button class="ghost-btn full" id="settingsClose">Tamam</button></div>
   </section>
 
@@ -6662,8 +6664,6 @@ function shortestAngleDelta(from, to) {
     const wake = () => { if (woke) return; woke = true; $("#acilisZemin")?.remove(); $("#acilisOn")?.remove(); skyView.reset(); skyView.resize(); }; // açılış zaten vaktin göğünü gösterdi; günü baştan oynatma
     const close = () => { el.remove(); wake(); };
     el.addEventListener("click", close);
-    setTimeout(() => { wake(); el.classList.add("bitis"); }, 2900); // açılış solarken arkada gökyüzü hazır olsun
-    setTimeout(close, 3400);
     const now = new Date(), h = now.getHours() + now.getMinutes() / 60, p = state.pos || state.qiblaPos;
     let v = { imsak: 5, gunes: 6.5, aksam: 18.5, yatsi: 20 }; // konum yoksa yaklaşık
     if (p && typeof p.lat === "number") {
@@ -6672,7 +6672,20 @@ function shortestAngleDelta(from, to) {
     }
     const phase = h < v.imsak || h >= v.yatsi ? "gece" : h < v.gunes + 1 ? "sabah" : h < v.aksam - 1 ? "ogle" : "aksam";
     const pick = (location.search.match(/splash=(sabah|ogle|aksam|gece)/) || [])[1] || phase;
-    requestAnimationFrame(() => requestAnimationFrame(() => { el.className = pick + " oyna"; }));
+    const oyna = () => {
+      el.className = pick + " oyna";
+      setTimeout(() => { wake(); el.classList.add("bitis"); }, 2800); // açılış solarken arkada gökyüzü hazır olsun
+      setTimeout(close, 3300);
+    };
+    // Uygulama yüklenirken kareler takılıyor, ay bir anda beliriyordu: arka arkaya 4 akıcı kare gelince başla (en çok 0,9 sn bekle)
+    const bas = performance.now();
+    let hazir = false, son = bas, akici = 0;
+    acilisKalan(pick).then(() => { hazir = true; });
+    requestAnimationFrame(function k() {
+      const t = performance.now();
+      akici = hazir && t - son < 34 ? akici + 1 : 0; son = t;
+      if (akici >= 4 || t - bas > 900) oyna(); else requestAnimationFrame(k);
+    });
   }
 
   applyTheme(state.theme || "auto");
